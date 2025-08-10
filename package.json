@@ -1,7 +1,7 @@
 {
   "name": "apple-music-for-linux",
   "author": "Marcus Tomlinson",
-  "version": "0.7.0",
+  "version": "0.7.1",
   "description": "Apple Music for Linux",
   "main": "main.js",
   "scripts": {
@@ -20,6 +20,7 @@
       "category": "Audio"
     },
     "snap": {
+      "allowNativeWayland": true,
       "grade": "stable",
       "confinement": "strict",
       "plugs": [
@@ -30,11 +31,10 @@
         "home",
         "network",
         "opengl",
-        "x11"
+        "x11",
+        "wayland"
       ],
-      "desktop": {
-        "StartupWMClass": "apple-music-for-linux"
-      },
+      "title": "Apple Music for Linux",
       "slots": [ 
         { "mpris": { "name": "chromium" } } 
       ]
@@ -43,7 +43,7 @@
   "repository": "https://github.com/cross-platform/apple-music-for-linux",
   "license": "GPL-3.0",
   "devDependencies": {
-    "electron": "https://github.com/castlabs/electron-releases#v13.0.1-wvvmp",
-    "electron-builder": "^22.7.0"
+    "electron": "https://github.com/castlabs/electron-releases#v15.5.0-wvvmp",
+    "electron-builder": "^26.0.12"
   }
 }
